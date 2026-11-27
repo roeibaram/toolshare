@@ -35,6 +35,15 @@ function App() {
 
     return 0
   })
+  const hasActiveFilters = Boolean(normalizedQuery)
+    || activeCategory !== 'All tools'
+    || sortMode !== 'recommended'
+
+  function handleClearFilters() {
+    setSearchQuery('')
+    setActiveCategory('All tools')
+    setSortMode('recommended')
+  }
 
   function handleCreateRequest(requestDetails) {
     if (hasPendingRequestOverlap(requests, requestDetails)) {
@@ -120,6 +129,15 @@ function App() {
                   </select>
                 </label>
               </div>
+              {hasActiveFilters ? (
+                <button
+                  className="catalog-controls__reset"
+                  onClick={handleClearFilters}
+                  type="button"
+                >
+                  Clear filters
+                </button>
+              ) : null}
             </section>
 
             {visibleTools.length ? (
@@ -134,10 +152,7 @@ function App() {
                 <p>Try another term or choose a different category.</p>
                 <button
                   className="button button--quiet"
-                  onClick={() => {
-                    setSearchQuery('')
-                    setActiveCategory('All tools')
-                  }}
+                  onClick={handleClearFilters}
                   type="button"
                 >
                   Clear filters
