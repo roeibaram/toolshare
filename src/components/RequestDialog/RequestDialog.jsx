@@ -108,16 +108,22 @@ export function RequestDialog({ onClose, onSubmit, tool }) {
             </label>
           </div>
 
-          <label className="request-form__field">
-            <span>Note to the lender <small>Optional</small></span>
+          <div className="request-form__note-field">
+            <label className="request-form__field" htmlFor="request-note">
+              <span>Note to the lender <small>Optional</small></span>
+            </label>
             <textarea
+              id="request-note"
               maxLength={240}
               onChange={(event) => setNote(event.target.value)}
               placeholder="Share what you plan to use it for or ask a question."
               rows={3}
               value={note}
             />
-          </label>
+            <span className="request-form__note-count" aria-hidden="true">
+              {note.length} / 240
+            </span>
+          </div>
 
           {errorMessage ? <p className="request-form__error" role="alert">{errorMessage}</p> : null}
 
